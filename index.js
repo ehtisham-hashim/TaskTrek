@@ -1,6 +1,8 @@
 const express = require("express");
 const app = express();
 
+todos = [{}];
+
 app.get("/", (req, res) => {
   res.send("This is TaskTrek main route");
   // for res.send(), you don't need to res.end()
