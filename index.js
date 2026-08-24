@@ -1,15 +1,18 @@
 const express = require("express");
 const app = express();
 
-todos = [{}];
+const todos = [
+  { id: 1, name: "Task 1", status: "doing" },
+  { id: 2, name: "Task 2", status: "doing" },
+  { id: 3, name: "Task 3", status: "done" },
+];
 
 app.get("/", (req, res) => {
   res.send("This is TaskTrek main route");
   // for res.send(), you don't need to res.end()
 });
 app.get("/todos", (req, res) => {
-  res.write("This todos route");
-  res.end();
+  res.send(todos);
 });
 
 app.listen(3000, () => {
