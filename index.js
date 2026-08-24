@@ -12,7 +12,8 @@ app.get("/", (req, res) => {
   // for res.send(), you don't need to res.end()
 });
 app.get("/todos", (req, res) => {
-  res.send(todos);
+  // Send todos as JSON. Don't write/finish then send again — headers already sent.
+  res.json(todos);
 });
 
 app.listen(3000, () => {
