@@ -5,6 +5,8 @@ require("dotenv").config(); //I don't why we import dotenv like this
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.use(express.json());
+
 const todos = [
   { id: 1, name: "Task 1", status: "doing" },
   { id: 2, name: "Task 2", status: "doing" },
@@ -36,6 +38,20 @@ app.get("/todos/:id/:todo", (req, res) => {
     I am getting this result
     {"sort":"asc"}
   */
+});
+// POST request time
+//Now we want to create a new data(task) in our todo array
+//Also i have added express.json() for to be used,
+
+app.post("/todos", (req, res) => {
+  const todo = req.body;
+  const newTodo = {
+    id: todos[todos.length - 1].id + 1,
+    name: todo.name,
+    status: todo.status,
+  };
+  todos.push(newTodo);
+  res.send(newTodo);
 });
 
 app.listen(PORT, () => {
